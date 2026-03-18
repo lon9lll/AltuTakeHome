@@ -1,0 +1,9 @@
+This project is implemented as a simple data pipeline that transforms raw device activity logs into a daily wellbeing score.
+
+First, HealthKit and Screen Time JSON files are ingested into PostgreSQL as raw tables. Keeping the raw layer allows the pipeline to be rerun easily and makes debugging simpler. A normalization step then converts heterogeneous app and browser activity into a unified usage event model, which simplifies downstream analysis.
+
+Daily body metrics (sleep, steps, exercise, heart rate) and digital behavior metrics (social media usage, wake-to-screen delay, mid-sleep phone usage, doomscroll sessions) are computed from these normalized events.
+
+The final Valence Score combines these metrics using a weighted model and rolling personal baselines so the score reflects changes relative to a user’s typical behavior rather than absolute thresholds.
+
+A key tradeoff was prioritizing clarity and modularity over heavy optimization. The pipeline separates ingestion, normalization, metrics, and scoring layers, which improves maintainability but may introduce extra processing steps.
